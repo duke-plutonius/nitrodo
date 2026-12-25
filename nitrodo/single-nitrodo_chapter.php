@@ -36,23 +36,26 @@ while ( have_posts() ) :
 			<?php the_content(); ?>
 		</main>
 
-		<?php nitrodo_support_panel( (int) get_post_field( 'post_author', $work_id ) ); ?>
+		<?php nitrodo_support_panel( (int) get_post_field( 'post_author', $work ? $work->ID : 0 ) ); ?>
 
 		<nav class="nitro-reader__nav" aria-label="<?php esc_attr_e( 'Chapter navigation', 'nitrodo' ); ?>">
 			<?php
-			$siblings = wp_list_pluck(
-				get_posts(
-					array(
-						'post_type'      => 'nitrodo_chapter',
-						'post_parent'    => $work_id,
-						'posts_per_page' => -1,
-						'orderby'        => 'menu_order',
-						'order'          => 'ASC',
-						'fields'         => 'ids',
-					)
-				),
-				null
-			);
+			$siblings = $work
+				? wp_list_pluck(
+					get_posts(
+						array(
+							'post_type'      => 'nitrodo_chapter',
+							'post_parent'    => $work->ID,
+							'post_status'    => 'publish',
+							'posts_per_page' => -1,
+							'orderby'        => 'menu_order',
+							'order'          => 'ASC',
+							'fields'         => 'ids',
+						)
+					),
+					null
+				)
+				: array();
 			$current  = array_search( get_the_ID(), $siblings, true );
 			$prev     = false !== $current && $current > 0 ? $siblings[ $current - 1 ] : null;
 			$next     = false !== $current && $current < count( $siblings ) - 1 ? $siblings[ $current + 1 ] : null;

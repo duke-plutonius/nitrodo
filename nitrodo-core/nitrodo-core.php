@@ -23,6 +23,7 @@ final class Nitrodo_Core {
 		require_once __DIR__ . '/includes/post-types.php';
 		require_once __DIR__ . '/includes/rest-api.php';
 		require_once __DIR__ . '/includes/shortcodes.php';
+		require_once __DIR__ . '/includes/chapter-work.php';
 
 		add_action( 'init', array( __CLASS__, 'register_content_model' ) );
 		add_action( 'rest_api_init', array( 'Nitrodo_Core_Rest', 'register_routes' ) );
