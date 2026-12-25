@@ -1,0 +1,12 @@
+/**
+ * Nitrodo shared styles: tokens, author profile, small helpers.
+ * (Previously enqueued by the theme; this file is loaded on every page.)
+ */
+
+:root {
+	--nitro-purple: #7c3aed;
+	--nitro-paper: #faf9fc;
+}
+
+.nitro-author-hero { margin-bottom: 40px; }
+.nitro-author-hero .nitro-author-avatar { width: 96px; height: 96px; border-radius: 999px; }

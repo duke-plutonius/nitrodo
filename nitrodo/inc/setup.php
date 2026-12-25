@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme setup and asset loading.
+ * Theme setup, assets, and vertical archive routing.
  *
  * @package nitrodo
  */
@@ -34,7 +34,7 @@ function nitrodo_enqueue(): void {
 	wp_enqueue_style( 'nitrodo-base', NITRODO_THEME_URL . '/assets/css/base.css', array(), NITRODO_THEME_VERSION );
 	wp_enqueue_style( 'nitrodo-theme', get_stylesheet_uri(), array( 'nitrodo-base' ), NITRODO_THEME_VERSION );
 
-	if ( is_page( 'create' ) || is_post_type_archive( array( 'nitrodo_work' ) ) ) {
+	if ( is_page( 'create' ) || get_query_var( 'nitrodo_vertical' ) ) {
 		wp_enqueue_style( 'nitrodo-netflix', NITRODO_THEME_URL . '/assets/css/netflix.css', array( 'nitrodo-base' ), NITRODO_THEME_VERSION );
 	}
 	if ( is_singular( 'nitrodo_chapter' ) ) {
@@ -69,4 +69,44 @@ function nitrodo_context_class(): void {
 	if ( nitrodo_is_create_context() ) {
 		echo '<script>document.body.classList.add("nitro-context--create");</script>';
 	}
+}
+
+/**
+ * Vertical archive routing: /explore/books/ and friends render the
+ * Netflix layout filtered by the nitrodo_vertical taxonomy.
+ */
+function nitrodo_vertical_slugs(): array {
+	return array(
+		'books'  => 'book',
+		'games'  => 'game',
+		'music'  => 'music',
+		'videos' => 'video',
+	);
+}
+
+add_action( 'init', 'nitrodo_add_vertical_rewrites' );
+function nitrodo_add_vertical_rewrites(): void {
+	foreach ( array_keys( nitrodo_vertical_slugs() ) as $plural ) {
+		add_rewrite_rule( '^explore/' . $plural . '/?$', 'index.php?nitrodo_vertical=' . $plural, 'top' );
+	}
+}
+
+add_filter( 'query_vars', 'nitrodo_query_vars' );
+function nitrodo_query_vars( array $vars ): array {
+	$vars[] = 'nitrodo_vertical';
+	return $vars;
+}
+
+add_filter( 'template_include', 'nitrodo_vertical_template' );
+function nitrodo_vertical_template( string $template ): string {
+	$plural = get_query_var( 'nitrodo_vertical' );
+	if ( $plural && isset( nitrodo_vertical_slugs()[ $plural ] ) ) {
+		$archive = NITRODO_THEME_DIR . '/archive-nitrodo_work.php';
+		if ( file_exists( $archive ) ) {
+			// Normalise to the singular taxonomy slug for the tax_query.
+			set_query_var( 'nitrodo_vertical_singular', nitrodo_vertical_slugs()[ $plural ] );
+			return $archive;
+		}
+	}
+	return $template;
 }

@@ -9,30 +9,32 @@ declare( strict_types = 1 );
 
 get_header();
 
-$vertical = get_query_var( 'nitrodo_vertical' ) ?: 'book';
+$vertical = get_query_var( 'nitrodo_vertical_singular' ) ?: get_query_var( 'nitrodo_vertical' );
 ?>
 <main class="nitro-container">
 
 	<?php if ( ! $vertical ) : ?>
 		<?php nitrodo_quadrant(); ?>
 	<?php else : ?>
-
 		<?php
-		// Hero billboard: top-trending work in this vertical.
+		$vertical_tax = array(
+			array(
+				'taxonomy' => 'nitrodo_vertical',
+				'field'    => 'slug',
+				'terms'    => $vertical,
+			),
+		);
+
+		// Hero billboard: top-trending published work in this vertical.
 		$hero = new WP_Query(
 			array(
 				'post_type'      => 'nitrodo_work',
+				'post_status'    => 'publish',
 				'posts_per_page' => 1,
 				'meta_key'       => 'nitrodo_trend_score',
 				'orderby'        => 'meta_value_num',
 				'order'          => 'DESC',
-				'tax_query'      => array(
-					array(
-						'taxonomy' => 'nitrodo_vertical',
-						'field'    => 'slug',
-						'terms'    => $vertical,
-					),
-				),
+				'tax_query'      => $vertical_tax,
 				'no_found_rows'  => true,
 			)
 		);
@@ -54,9 +56,29 @@ $vertical = get_query_var( 'nitrodo_vertical' ) ?: 'book';
 			wp_reset_postdata();
 		endif;
 
-		nitrodo_rail( __( 'Trending now', 'nitrodo' ), array( 'tax_query' => array( array( 'taxonomy' => 'nitrodo_vertical', 'field' => 'slug', 'terms' => $vertical ) ), 'meta_key' => 'nitrodo_trend_score', 'orderby' => 'meta_value_num' ) );
-		nitrodo_rail( __( 'New chapters', 'nitrodo' ), array( 'tax_query' => array( array( 'taxonomy' => 'nitrodo_vertical', 'field' => 'slug', 'terms' => $vertical ) ), 'orderby' => 'modified' ) );
-		nitrodo_rail( __( 'Staff picks', 'nitrodo' ), array( 'tax_query' => array( array( 'taxonomy' => 'nitrodo_vertical', 'field' => 'slug', 'terms' => $vertical ) ), 'meta_key' => 'nitrodo_staff_pick', 'meta_value' => '1' ) );
+		// Trending rail.
+		nitrodo_rail(
+			__( 'Trending now', 'nitrodo' ),
+			array( 'post_status' => 'publish', 'tax_query' => $vertical_tax, 'meta_key' => 'nitrodo_trend_score', 'orderby' => 'meta_value_num' )
+		);
+
+		// New chapters rail: works ordered by latest modified.
+		nitrodo_rail(
+			__( 'New chapters', 'nitrodo' ),
+			array( 'post_status' => 'publish', 'tax_query' => $vertical_tax, 'orderby' => 'modified' )
+		);
+
+		// Staff picks rail (only renders when the meta is set).
+		nitrodo_rail(
+			__( 'Staff picks', 'nitrodo' ),
+			array( 'post_status' => 'publish', 'tax_query' => $vertical_tax, 'meta_key' => 'nitrodo_staff_pick', 'meta_value' => '1' )
+		);
+
+		// Full catalogue rail: every published work in this vertical, newest first.
+		nitrodo_rail(
+			__( 'All books', 'nitrodo' ),
+			array( 'post_status' => 'publish', 'tax_query' => $vertical_tax, 'orderby' => 'date', 'order' => 'DESC', 'posts_per_page' => 24 )
+		);
 		?>
 
 	<?php endif; ?>

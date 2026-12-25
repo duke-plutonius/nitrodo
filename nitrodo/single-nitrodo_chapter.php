@@ -12,9 +12,25 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$work_id = (int) get_post_field( 'post_parent' );
+	$work    = $work_id ? get_post( $work_id ) : null;
 	?>
 	<div class="nitro-reader" data-mode="light">
 		<div class="nitro-reader__progress" aria-hidden="true"></div>
+
+		<?php if ( $work ) : ?>
+			<nav class="nitro-reader__work-link" aria-label="<?php esc_attr_e( 'Related work', 'nitrodo' ); ?>">
+				<a href="<?php echo esc_url( (string) get_permalink( $work ) ); ?>">
+					&larr; <?php
+					printf(
+						/* translators: %s: work title */
+						esc_html__( 'Back to %s', 'nitrodo' ),
+						esc_html( (string) get_the_title( $work ) )
+					);
+					?>
+				</a>
+			</nav>
+		<?php endif; ?>
+
 		<main class="nitro-reader__page">
 			<h1 style="font-size:1.6rem"><?php the_title(); ?></h1>
 			<?php the_content(); ?>
@@ -51,7 +67,7 @@ while ( have_posts() ) :
 		</nav>
 
 		<div class="nitro-reader__controls">
-			<button type="button" data-nitrodo-reader="font" class="nitro-btn nitro-btn--ghost" style="padding:8px 16px">A±</button>
+			<button type="button" data-nitrodo-reader="font" class="nitro-btn nitro-btn--ghost" style="padding:8px 16px">A&plusmn;</button>
 			<button type="button" data-nitrodo-reader="mode" class="nitro-btn nitro-btn--ghost" style="padding:8px 16px"><?php esc_html_e( 'Theme', 'nitrodo' ); ?></button>
 		</div>
 	</div>
