@@ -1,0 +1,14 @@
+/* Netflix layout extras and reader styles live here.
+   Split out for targeted enqueueing; base tokens are in style.css. */
+
+.nitro-hero .nitro-btn { margin-right: 12px; }
+
+.nitro-rail__track { scrollbar-width: thin; scrollbar-color: var(--nitro-purple) transparent; }
+
+.nitro-work-card__cover img { transition: transform .2s ease; }
+.nitro-work-card:hover .nitro-work-card__cover img { transform: scale(1.04); }
+
+/* Work hero responsive */
+@media (max-width: 720px) {
+	.nitro-work-hero { grid-template-columns: 1fr !important; }
+}

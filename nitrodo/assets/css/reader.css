@@ -1,0 +1,15 @@
+/* Reader-specific refinements. Reader base styles ship in style.css. */
+
+.nitro-reader__page p { margin: 0 0 1.2em; }
+
+.nitro-reader__controls button {
+	background: rgba(255, 255, 255, .9);
+	color: #333;
+	border-radius: 999px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+}
+.nitro-reader[data-mode="dark"] .nitro-reader__controls button,
+.nitro-reader[data-mode="sepia"] .nitro-reader__controls button {
+	background: rgba(30, 30, 30, .9);
+	color: #eee;
+}

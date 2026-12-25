@@ -1,0 +1,115 @@
+/*
+Theme Name: Nitrodo
+Theme URI: https://nitrodo.example
+Author: Nitrodo
+Description: Creator reading portal. Binary home (Create | Explore), purple creator studio, quadrant Netflix layout, paged reader. Requires the Nitrodo Core plugin.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 8.1
+License: GPL v2 or later
+Text Domain: nitrodo
+*/
+
+:root {
+  --nitro-purple: #7c3aed;
+  --nitro-purple-deep: #4c1d95;
+  --nitro-ink: #0b0b0f;
+  --nitro-paper: #faf9fc;
+  --nitro-accent: #a78bfa;
+  --nitro-radius: 14px;
+}
+
+/* ---- Base ---- */
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--nitro-paper); color: var(--nitro-ink); }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.nitro-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+
+/* ---- Buttons ---- */
+.nitro-btn {
+  display: inline-block; padding: 14px 32px; border-radius: 999px; font-weight: 600;
+  text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; cursor: pointer; border: 0;
+}
+.nitro-btn--purple { background: linear-gradient(135deg, var(--nitro-purple), var(--nitro-purple-deep)); color: #fff; }
+.nitro-btn--light { background: #fff; color: var(--nitro-purple-deep); }
+.nitro-btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.nitro-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.nitro-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 3px; }
+
+/* ---- Home: binary split ---- */
+.nitro-home { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.nitro-home__panel { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 6vw, 96px); text-decoration: none; min-height: 50vh; }
+.nitro-home__panel--create {
+  background: radial-gradient(120% 120% at 0% 100%, var(--nitro-purple-deep), var(--nitro-purple) 60%, #9f67ff);
+  color: #fff;
+}
+.nitro-home__panel--explore { background: var(--nitro-ink); color: #fff; }
+.nitro-home__verb { font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 800; margin: 0 0 12px; letter-spacing: -0.02em; }
+.nitro-home__verbs { display: flex; flex-direction: column; gap: 4px; }
+.nitro-home__sub { opacity: .85; font-size: 1.1rem; margin: 0 0 32px; }
+@media (max-width: 820px) {
+  .nitro-home { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---- Create context (purple theme) ---- */
+.nitro-context--create {
+  background: linear-gradient(180deg, #1b1030, #0e0819);
+  color: #ede9fe;
+  --nitro-surface: #241542;
+  --nitro-surface-border: #4c1d95;
+}
+.nitro-context--create a { color: var(--nitro-accent); }
+.nitro-context--create .nitro-card { background: var(--nitro-surface); border: 1px solid var(--nitro-surface-border); border-radius: var(--nitro-radius); padding: 20px; }
+
+/* ---- Quadrant ---- */
+.nitro-quadrant { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px 0; }
+.nitro-quadrant__tile {
+  position: relative; aspect-ratio: 16/9; border-radius: var(--nitro-radius); overflow: hidden;
+  display: flex; align-items: flex-end; padding: 24px; text-decoration: none; color: #fff; font-size: 2rem; font-weight: 700;
+  background-size: cover; background-position: center; background-color: #1f1b2e;
+}
+.nitro-quadrant__tile--soon { filter: grayscale(.8); opacity: .8; }
+.nitro-quadrant__tile .badge-soon { font-size: .8rem; font-weight: 600; background: rgba(0,0,0,.6); padding: 4px 12px; border-radius: 999px; margin-left: 12px; }
+@media (max-width: 640px) { .nitro-quadrant { grid-template-columns: 1fr; } }
+
+/* ---- Netflix layout ---- */
+.nitro-hero { position: relative; min-height: 56vh; display: flex; align-items: flex-end; padding: 48px 0; color: #fff; background-size: cover; background-position: center; }
+.nitro-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,15,.1), var(--nitro-paper) 96%); }
+.nitro-hero__inner { position: relative; z-index: 1; max-width: 640px; }
+.nitro-rail { margin: 32px 0; }
+.nitro-rail__title { font-size: 1.2rem; margin: 0 0 12px; }
+.nitro-rail__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(150px, 18vw, 220px); gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; content-visibility: auto;
+}
+.nitro-rail__track > * { scroll-snap-align: start; }
+
+/* ---- Work card ---- */
+.nitro-work-card { text-decoration: none; }
+.nitro-work-card__cover { border-radius: 10px; overflow: hidden; aspect-ratio: 2/3; background: #241542; }
+.nitro-work-card__title { font-weight: 600; margin: 10px 0 2px; font-size: .95rem; }
+.nitro-work-card__meta { color: #6b7280; font-size: .8rem; }
+
+/* ---- Reader ---- */
+.nitro-reader { max-width: 680px; margin-inline: auto; padding: 32px 20px 96px; }
+.nitro-reader__page { font-size: var(--reader-font-size, 1.125rem); line-height: 1.8; }
+.nitro-reader[data-mode="dark"] { background: var(--nitro-ink); color: #e5e7eb; }
+.nitro-reader[data-mode="sepia"] { background: #f4ecd8; color: #433422; }
+.nitro-reader__progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--nitro-purple); width: 0; z-index: 10; }
+.nitro-reader__controls { position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; }
+.nitro-reader__nav { display: flex; justify-content: space-between; margin-top: 48px; }
+
+/* ---- Support panel ---- */
+.nitro-support { background: var(--nitro-surface, #fff); border: 1px solid rgba(124,58,237,.35); border-radius: var(--nitro-radius); padding: 20px; margin: 32px 0; }
+.nitro-support__goal { height: 10px; border-radius: 999px; background: rgba(124,58,237,.15); overflow: hidden; margin: 12px 0 6px; }
+.nitro-support__goal span { display: block; height: 100%; background: var(--nitro-purple); }
+.nitro-support__note { font-size: .75rem; color: #6b7280; margin-top: 10px; }
+
+/* ---- Studio ---- */
+.nitro-studio-grid { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 32px 0; }
+@media (max-width: 820px) { .nitro-studio-grid { grid-template-columns: 1fr; } }
+.nitro-studio-nav a { display: block; padding: 10px 14px; border-radius: 10px; text-decoration: none; }
+.nitro-studio-nav a.is-active, .nitro-studio-nav a:hover { background: rgba(124,58,237,.25); }
